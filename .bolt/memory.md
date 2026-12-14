@@ -13,19 +13,21 @@
 ## Visual design & UX direction
 
 - Dark background, academic-modern aesthetic with multi-color accent palette (teal, cyan, gold, coral).
-- User explicitly complained text still rendered black after earlier color work → all text must be forced to light tones; nothing may fall back to browser-default black/dark. Key fixes:
+- All text must be forced to light tones; nothing may fall back to browser-default black/dark (user explicitly complained about black text earlier). Key fixes:
   - Restored lost `:root` CSS variables and `html`/`body` base rules that had been truncated from `index.css`.
-  - Body text: bright slate-blue light tones on dark background.
-  - Headings: bright jade-white; hero description and lead paragraphs in a distinctly brighter blue tone.
-  - Accent system retained: cyan, teal, gold, coral for tags, article headings, bold/italic emphasis.
-  - Scrollbar and text-selection styled to match cyan tones.
+  - Body text: bright slate-blue light tones; headings: bright jade-white; hero description and lead paragraphs in a distinctly brighter blue tone.
+  - Accents (cyan, teal, gold, coral) used for tags, article headings, bold/italic emphasis; scrollbar and selection styled to cyan tones.
 - Gradient text on main headings/page titles; hero gradient slowly animates. Post tags rotate the 4 accent colors; card titles gradient + glow border on hover. Article styling: gradient-underlined section headings, teal bold, gold italics, gold bullet markers.
 - Abstract hero visuals: animated node-network canvas, spatial grid, orbiting rings — pure CSS/canvas, no external images. Subtle scroll-reveal, transparent-on-scroll navbar. Responsive desktop + mobile; reading-optimized article page.
 
 ## Decisions, constraints & rationale
 
 - Static site (React + Vite, deployable on Bolt.new), componentized, no backend/CMS/admin.
-- Markdown-driven blog: posts as local `.md` files (3 placeholder posts); workflow Notion → export `.md` → add to folder → declare in post list → git push. Instructions in README.
+- Blog publishing workflow (upgraded): fully automatic — drop a `.md` file into `src/content/posts/` and it appears on the site, no code edits needed.
+  - Naming: `YYYY-MM-DD-ten-bai-viet.md`; date prefix controls sort order, rest becomes the URL slug.
+  - Front matter fields: `title`, `excerpt`, `date`, `tags`, `readingTime` (comma-separated tags string); body follows after `---` as normal Markdown.
+  - Latest post shows first on "Học" page; related posts suggested in a "Đọc tiếp" section per article. Instructions also documented in README.
+- Earlier workflow (manual declaration in post list, Notion → export `.md` → git push) has been superseded by the auto-discovery mechanism.
 - Content policy: no invented profile details, achievements, or publications.
 - Lesson: `index.css` was found truncated (missing `:root` and base rules) after earlier edits — verify CSS file integrity and re-add missing blocks rather than assuming selectors matched.
 - User preference: bright, clearly visible text on dark background over subtle/low-contrast defaults.

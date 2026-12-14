@@ -1,27 +1,4 @@
-import intro from '../content/posts/2025-12-01-van-hanh-thi-nghiem-thich-ung.md?raw';
-import overview from '../content/posts/2025-12-14-khai-quat-huong-nghien-cuu.md?raw';
-import notation from '../content/posts/2025-11-20-ky-hieu-va-quy-uoc-bayes.md?raw';
-
-export interface PostMeta {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  tags: string[];
-  readingTime: string;
-}
-
-export interface Post extends PostMeta {
-  raw: string;
-}
-
-const sources: Record<string, string> = {
-  'khai-quat-huong-nghien-cuu': overview,
-  'van-hanh-thi-nghiem-thich-ung': intro,
-  'ky-hieu-va-quy-uoc-bayes': notation,
-};
-
-function parseMeta(slug: string, raw: string): PostMeta {
+function parseMeta(slug: string, raw: string) {
   const pick = (key: string): string => {
     const match = raw.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
     return match ? match[1].trim().replace(/^"|"$/g, '') : '';
@@ -37,10 +14,31 @@ function parseMeta(slug: string, raw: string): PostMeta {
   };
 }
 
-export const posts: Post[] = Object.entries(sources).map(([slug, raw]) => ({
-  ...parseMeta(slug, raw),
-  raw,
-}));
+const modules = import.meta.glob('../content/posts/*.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+
+export interface PostMeta {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  tags: string[];
+  readingTime: string;
+}
+
+export interface Post extends PostMeta {
+  raw: string;
+}
+
+export const posts: Post[] = Object.entries(modules).map(([path, raw]) => {
+  // Tên file dạng YYYY-MM-DD-slug.md -> slug là phần sau ngày
+  const filename = path.split('/').pop() ?? path;
+  const slug = filename.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+  return { ...parseMeta(slug, raw), raw };
+});
 
 export function getPost(slug: string): Post | undefined {
   return posts.find((p) => p.slug === slug);
