@@ -12,26 +12,26 @@
 
 ## Visual design & UX direction
 
-- Dark background, academic-modern aesthetic with soft cyan/teal glow accents.
-- User asked for more eye-catching text colors → adopted a richer multi-color accent palette (teal, cyan, gold, coral):
-  - Gradient text on main headings and page titles; hero gradient slowly animates.
-  - Post tags rotate 4 colors (teal, cyan, gold, coral).
-  - Card titles get gradient color + matching glow border on hover.
-  - Article styling: gradient-underlined section headings, teal bold emphasis, gold italics, gold bullet markers.
-  - Footer tagline uses gradient text; email link cyan with hover shift.
-- Kept dark background and sufficient contrast; intentionally not overly flashy.
-- Abstract hero visuals: animated node-network canvas, spatial grid, slow orbiting rings — pure CSS/canvas, no external images.
-- Subtle scroll-reveal animations, transparent-on-scroll navbar. Responsive desktop + mobile; reading-optimized article detail page.
+- Dark background, academic-modern aesthetic with multi-color accent palette (teal, cyan, gold, coral).
+- User explicitly complained text still rendered black after earlier color work → all text must be forced to light tones; nothing may fall back to browser-default black/dark. Key fixes:
+  - Restored lost `:root` CSS variables and `html`/`body` base rules that had been truncated from `index.css`.
+  - Body text: bright slate-blue light tones on dark background.
+  - Headings: bright jade-white; hero description and lead paragraphs in a distinctly brighter blue tone.
+  - Accent system retained: cyan, teal, gold, coral for tags, article headings, bold/italic emphasis.
+  - Scrollbar and text-selection styled to match cyan tones.
+- Gradient text on main headings/page titles; hero gradient slowly animates. Post tags rotate the 4 accent colors; card titles gradient + glow border on hover. Article styling: gradient-underlined section headings, teal bold, gold italics, gold bullet markers.
+- Abstract hero visuals: animated node-network canvas, spatial grid, orbiting rings — pure CSS/canvas, no external images. Subtle scroll-reveal, transparent-on-scroll navbar. Responsive desktop + mobile; reading-optimized article page.
 
 ## Decisions, constraints & rationale
 
 - Static site (React + Vite, deployable on Bolt.new), componentized, no backend/CMS/admin.
 - Markdown-driven blog: posts as local `.md` files (3 placeholder posts); workflow Notion → export `.md` → add to folder → declare in post list → git push. Instructions in README.
 - Content policy: no invented profile details, achievements, or publications.
-- Palette expanded beyond fixed cyan-on-dark per user request; user open to further shifts (e.g. purple or green tones) if wanted.
+- Lesson: `index.css` was found truncated (missing `:root` and base rules) after earlier edits — verify CSS file integrity and re-add missing blocks rather than assuming selectors matched.
+- User preference: bright, clearly visible text on dark background over subtle/low-contrast defaults.
 
 ## Open questions & assumptions
 
-- Multi-color accent palette inferred from "more eye-catching colors"; exact color preferences not confirmed by user.
+- Exact color preferences beyond "brighter, not black" not confirmed; user previously open to purple/green tone shifts.
 - Placeholder posts are temporary; real content will come via the Markdown pipeline.
 - Whether community cards should later link to real external communities (currently generic descriptions).
